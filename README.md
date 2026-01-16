@@ -1,29 +1,30 @@
 # Crop Recommendation System (Machine Learning)
 
-A lightweight machine-learning system that recommends the most suitable crop to grow based on soil and environmental parameters. The project provides training code, a trained model, and a simple Streamlit app to interactively predict best-fit crops from 7 inputs.
+This project leverages machine learning to recommend the optimal crop to plant based on soil and environmental conditions. The system includes code for training, a pre-trained model, and a web interface built with Streamlit.
 
 ---
 
 ## Features
 
-- Predicts the best crop using 7 input parameters
-- Uses classical ML algorithms (Random Forest) for high accuracy and low complexity
+- Predicts the most suitable crop using 7 key environmental and soil parameters
+- Built with classical ML algorithms (Random Forest) for high accuracy and efficiency
 - Multiclass classification with interpretable feature importance
-- Easy to run locally and deploy as a Streamlit web app
+- Easy to run locally and deploy via Streamlit web app
+- Well-organized codebase for easy customization or extension
 
 ---
 
 ## Machine Learning Approach
 
-- Problem type: Multiclass classification
-- Primary algorithm: Random Forest Classifier
-- Evaluation: Accuracy, confusion matrix, classification report, cross-validation
+- **Problem type:** Multiclass classification
+- **Primary algorithm:** Random Forest Classifier
+- **Evaluation metrics:** Accuracy, confusion matrix, classification report, cross-validation
 
 ---
 
 ## Input Parameters
 
-The model takes the following 7 input features:
+The model uses the following 7 features as input:
 
 1. Nitrogen (N)
 2. Phosphorus (P)
@@ -37,25 +38,91 @@ The model takes the following 7 input features:
 
 ## Repository Structure
 
-Crop-Recommendation-System/
-
+```
+crop-recommendation-ml/
 ├── data/
-│   └── crop_data.csv       # dataset used for training
+│   └── crop_data.csv          # Dataset for training
 ├── notebooks/
-│   └── eda_and_training.ipynb
+│   └── eda_and_training.ipynb # Exploratory data analysis & training notebook
 ├── model/
-│   └── crop_model.pkl      # trained model (pickle)
-├── app.py                  # Streamlit web app (optional)
-├── train.py                # Model training script
-├── requirements.txt        # Python dependencies
-└── README.md
+│   └── crop_model.pkl         # Trained model (pickle)
+├── app.py                     # Streamlit web application
+├── train.py                   # Model training script
+├── requirements.txt           # Python dependencies
+└── README.md                  # Project readme
+```
 
 ---
 
 ## Installation
 
-1. Clone the repository
+1. Clone the repository:
+
+    ```bash
+    git clone https://github.com/rpm2806/crop-recommendation-ml.git
+    cd crop-recommendation-ml
+    ```
+
+2. Create a virtual environment (recommended):
+
+    ```bash
+    python3 -m venv venv
+    source venv/bin/activate  # On Windows use `venv\Scripts\activate`
+    ```
+
+3. Install dependencies:
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+---
+
+## Training the Model
+
+To train the model from scratch, run:
 
 ```bash
-git clone https://github.com/rpm2806/crop-recommendation-ml.git
-cd crop-recommendation-ml
+python train.py
+```
+
+The trained model will be saved in `model/crop_model.pkl`.
+
+---
+
+## Running the Web App
+
+To launch the Streamlit app (recommended for easy user input):
+
+```bash
+streamlit run app.py
+```
+
+Enter the values for each parameter and receive crop recommendations instantly.
+
+---
+
+## Data
+
+- The dataset (`crop_data.csv`) contains historical soil and climate parameters with labeled crops.
+- Features: N, P, K, temperature, humidity, pH, rainfall.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+---
+
+## Contributing
+
+Pull requests and suggestions are welcome! For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+## Contact
+
+Created by [Rupam Mondal](https://github.com/rpm2806).
+
+For questions, open an issue or contact via GitHub.

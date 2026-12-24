@@ -1,128 +1,44 @@
-# Crop Recommendation System (Machine Learning)
+# Crop Recommendation (Machine Learning)
 
-This project leverages machine learning to recommend the optimal crop to plant based on soil and environmental conditions. The system includes code for training, a pre-trained model, and a web interface built with Streamlit.
-
----
-
-## Features
-
-- Predicts the most suitable crop using 7 key environmental and soil parameters
-- Built with classical ML algorithms (Random Forest) for high accuracy and efficiency
-- Multiclass classification with interpretable feature importance
-- Easy to run locally and deploy via Streamlit web app
-- Well-organized codebase for easy customization or extension
-
----
-
-## Machine Learning Approach
-
-- **Problem type:** Multiclass classification
-- **Primary algorithm:** Random Forest Classifier
-- **Evaluation metrics:** Accuracy, confusion matrix, classification report, cross-validation
-
----
-
-## Input Parameters
-
-The model uses the following 7 features as input:
-
-1. Nitrogen (N)
-2. Phosphorus (P)
-3. Potassium (K)
-4. Temperature (°C)
-5. Humidity (% RH)
-6. Soil pH
-7. Rainfall (mm)
-
----
-
-## Repository Structure
-
-```
-crop-recommendation-ml/
-├── data/
-│   └── crop_data.csv          # Dataset for training
-├── notebooks/
-│   └── eda_and_training.ipynb # Exploratory data analysis & training notebook
-├── model/
-│   └── crop_model.pkl         # Trained model (pickle)
-├── app.py                     # Streamlit web application
-├── train.py                   # Model training script
-├── requirements.txt           # Python dependencies
-└── README.md                  # Project readme
-```
-
----
-
-## Installation
-
-1. Clone the repository:
-
-    ```bash
-    git clone https://github.com/rpm2806/crop-recommendation-ml.git
-    cd crop-recommendation-ml
-    ```
-
-2. Create a virtual environment (recommended):
-
-    ```bash
-    python3 -m venv venv
-    source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-    ```
-
-3. Install dependencies:
-
-    ```bash
-    pip install -r requirements.txt
-    ```
-
----
-
-## Training the Model
-
-To train the model from scratch, run:
-
-```bash
-python train.py
-```
-
-The trained model will be saved in `model/crop_model.pkl`.
-
----
-
-## Running the Web App
-
-To launch the Streamlit app (recommended for easy user input):
-
-```bash
-streamlit run app.py
-```
-
-Enter the values for each parameter and receive crop recommendations instantly.
-
----
+Jupyter notebooks that recommend a crop from soil and climate conditions. Seven classifiers are compared, and Random Forest is selected as the final model.
 
 ## Data
 
-- The dataset (`crop_data.csv`) contains historical soil and climate parameters with labeled crops.
-- Features: N, P, K, temperature, humidity, pH, rainfall.
+`data/Crop_recommendation.csv` has 2,200 rows, 22 crop labels, and 7 features: nitrogen (N), phosphorus (P), potassium (K), temperature, humidity, soil pH, and rainfall.
 
----
+## Notebooks
 
-## License
+| Notebook | Contents |
+|---|---|
+| `notebooks/01_eda.ipynb` | Data checks, distributions, correlation heatmap |
+| `notebooks/02_feature_engineering.ipynb` | Label encoding, train/test split, scaling |
+| `notebooks/03_model_comparison.ipynb` | Model comparison and final evaluation |
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+## Results
 
----
+Mean macro F1 from 5-fold cross-validation on the training split:
 
-## Contributing
+| Model | Macro F1 |
+|---|---|
+| Random Forest | 0.994 |
+| Naive Bayes | 0.994 |
+| Decision Tree | 0.983 |
+| Linear SVM | 0.982 |
+| KNN | 0.979 |
+| Kernel SVM | 0.973 |
+| Logistic Regression | 0.964 |
 
-Pull requests and suggestions are welcome! For major changes, please open an issue first to discuss what you would like to change.
+The final Random Forest (200 trees) scores 0.998 accuracy and 0.997 macro F1 on the 20% held-out test set.
 
----
+## Run
 
-## Contact
+```bash
+git clone https://github.com/rpm2806/crop-recommendation-ml.git
+cd crop-recommendation-ml
+pip install -r requirements.txt
+jupyter notebook
+```
 
-Created by [Rupam Mondal](https://github.com/rpm2806).
+## Author
 
-For questions, open an issue or contact via GitHub.
+[Rupam Kumar](https://github.com/rpm2806)
